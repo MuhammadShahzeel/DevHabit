@@ -2,3 +2,17 @@
 
 GET {{DevHabit.Api_HostAddress}}/habits
 Accept: application/json
+
+###
+POST {{DevHabit.Api_HostAddress}}/habits
+Content-Type: application/json
+
+{
+  "name": "Read for 30 minutes",
+  "description": "Every morning",
+  "type": 2,
+  "frequency": { "type": 1, "timesPerPeriod": 1 },
+  "target": { "value": 30, "unit": "minutes" },
+  "endDate": null,
+  "milestone": null
+}
