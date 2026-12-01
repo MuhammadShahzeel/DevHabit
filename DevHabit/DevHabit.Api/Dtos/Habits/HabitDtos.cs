@@ -28,7 +28,7 @@ public sealed record TargetDto(
 
 public sealed record MilestoneDto(
     int Target,
-    int Current);
+   int Current);
 
 public sealed record HabitsCollectionDto(
     List<HabitDto> Data
