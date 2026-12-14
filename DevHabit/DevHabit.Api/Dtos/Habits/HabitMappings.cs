@@ -6,57 +6,72 @@ internal static class HabitDtoSelect
 {
     public static IQueryable<HabitDto> MapHabitToDto(this IQueryable<Habit> habits)
     {
-        return habits.Select(h => new HabitDto(
-     h.Id,
-     h.Name,
-     h.Description,
-     h.Type,
-     new FrequencyDto(
-         h.Frequency.Type,
-         h.Frequency.TimesPerPeriod),
-     new TargetDto(
-         h.Target.Value,
-         h.Target.Unit),
-     h.Status,
-     h.IsArchived,
-     h.EndDate,
-     h.Milestone == null
-         ? null
-         : new MilestoneDto(
-             h.Milestone.Target,
-             h.Milestone.Current),
-     h.CreatedAtUtc,
-     h.UpdatedAtUtc,
-     h.LastCompletedAtUtc));
+        return habits.Select(h => new HabitDto
+        {
+            Id = h.Id,
+            Name = h.Name,
+            Description = h.Description,
+            Type = h.Type,
+            Frequency = new FrequencyDto
+            {
+                Type = h.Frequency.Type,
+                TimesPerPeriod = h.Frequency.TimesPerPeriod
+            },
+            Target = new TargetDto
+            {
+                Value = h.Target.Value,
+                Unit = h.Target.Unit
+            },
+            Status = h.Status,
+            IsArchived = h.IsArchived,
+            EndDate = h.EndDate,
+            Milestone = h.Milestone == null
+                ? null
+                : new MilestoneDto
+                {
+                    Target = h.Milestone.Target,
+                    Current = h.Milestone.Current
+                },
+            CreatedAtUtc = h.CreatedAtUtc,
+            UpdatedAtUtc = h.UpdatedAtUtc,
+            LastCompletedAtUtc = h.LastCompletedAtUtc
+        });
     }
 
     public static IQueryable<HabitWithTagsDto> MapHabitWithTagsToDto(this IQueryable<Habit> habits)
     {
-        return habits.Select(h => new HabitWithTagsDto(
-            h.Id,
-            h.Name,
-            h.Description,
-            h.Type,
-            new FrequencyDto(
-                h.Frequency.Type,
-                h.Frequency.TimesPerPeriod),
-            new TargetDto(
-                h.Target.Value,
-                h.Target.Unit),
-            h.Status,
-            h.IsArchived,
-            h.EndDate,
-            h.Milestone == null
+        return habits.Select(h => new HabitWithTagsDto
+        {
+            Id = h.Id,
+            Name = h.Name,
+            Description = h.Description,
+            Type = h.Type,
+            Frequency = new FrequencyDto
+            {
+                Type = h.Frequency.Type,
+                TimesPerPeriod = h.Frequency.TimesPerPeriod
+            },
+            Target = new TargetDto
+            {
+                Value = h.Target.Value,
+                Unit = h.Target.Unit
+            },
+            Status = h.Status,
+            IsArchived = h.IsArchived,
+            EndDate = h.EndDate,
+            Milestone = h.Milestone == null
                 ? null
-                : new MilestoneDto(
-                    h.Milestone.Target,
-                    h.Milestone.Current),
-            h.CreatedAtUtc,
-            h.UpdatedAtUtc,
-            h.LastCompletedAtUtc,
-            h.Tags.Select(t => t.Name).ToArray()));
+                : new MilestoneDto
+                {
+                    Target = h.Milestone.Target,
+                    Current = h.Milestone.Current
+                },
+            CreatedAtUtc = h.CreatedAtUtc,
+            UpdatedAtUtc = h.UpdatedAtUtc,
+            LastCompletedAtUtc = h.LastCompletedAtUtc,
+            Tags = h.Tags.Select(t => t.Name).ToList()
+        });
     }
-
 }
 
 
@@ -115,7 +130,7 @@ public static class HabitMappings
 
         if (dto.Milestone is not null)
         {
-            habit.Milestone =habit.Milestone?? new Milestone();
+            habit.Milestone = habit.Milestone ?? new Milestone();
             habit.Milestone.Target = dto.Milestone.Target;
         }
 
@@ -124,21 +139,35 @@ public static class HabitMappings
 
     public static HabitDto ToDto(this Habit habit)
     {
-        return new HabitDto(
-            habit.Id,
-            habit.Name,
-            habit.Description,
-            habit.Type,
-            new FrequencyDto(habit.Frequency.Type, habit.Frequency.TimesPerPeriod),
-            new TargetDto(habit.Target.Value, habit.Target.Unit),
-            habit.Status,
-            habit.IsArchived,
-            habit.EndDate,
-            habit.Milestone is null
+        return new HabitDto
+        {
+            Id = habit.Id,
+            Name = habit.Name,
+            Description = habit.Description,
+            Type = habit.Type,
+            Frequency = new FrequencyDto
+            {
+                Type = habit.Frequency.Type,
+                TimesPerPeriod = habit.Frequency.TimesPerPeriod
+            },
+            Target = new TargetDto
+            {
+                Value = habit.Target.Value,
+                Unit = habit.Target.Unit
+            },
+            Status = habit.Status,
+            IsArchived = habit.IsArchived,
+            EndDate = habit.EndDate,
+            Milestone = habit.Milestone is null
                 ? null
-                : new MilestoneDto(habit.Milestone.Target, habit.Milestone.Current),
-            habit.CreatedAtUtc,
-            habit.UpdatedAtUtc,
-            habit.LastCompletedAtUtc);
+                : new MilestoneDto
+                {
+                    Target = habit.Milestone.Target,
+                    Current = habit.Milestone.Current
+                },
+            CreatedAtUtc = habit.CreatedAtUtc,
+            UpdatedAtUtc = habit.UpdatedAtUtc,
+            LastCompletedAtUtc = habit.LastCompletedAtUtc
+        };
     }
 }

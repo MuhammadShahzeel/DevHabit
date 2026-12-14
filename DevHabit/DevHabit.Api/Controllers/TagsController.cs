@@ -18,7 +18,7 @@ public sealed class TagsController(ApplicationDbContext dbContext) : ControllerB
             .MapTagToDto()
             .ToListAsync();
 
-        return Ok(new TagsCollectionDto(tags));
+        return Ok(new TagsCollectionDto { Data = tags });
     }
 
     [HttpGet("{id}")]

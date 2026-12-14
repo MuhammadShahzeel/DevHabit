@@ -20,7 +20,7 @@ public sealed class HabitsController(ApplicationDbContext dbContext) : Controlle
  
  .ToListAsync();
 
-        var habitsCollectionDto = new HabitsCollectionDto(habits);
+        var habitsCollectionDto = new HabitsCollectionDto { Data = habits };
 
         return Ok(habitsCollectionDto);
     }

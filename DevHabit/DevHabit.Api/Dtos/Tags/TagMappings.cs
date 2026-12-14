@@ -6,12 +6,14 @@ internal static class TagDtoSelect
 {
     public static IQueryable<TagDto> MapTagToDto(this IQueryable<Tag> tags)
     {
-        return tags.Select(t => new TagDto(
-            t.Id,
-            t.Name,
-            t.Description,
-            t.CreatedAtUtc,
-            t.UpdatedAtUtc));
+        return tags.Select(t => new TagDto
+        {
+            Id = t.Id,
+            Name = t.Name,
+            Description = t.Description,
+            CreatedAtUtc = t.CreatedAtUtc,
+            UpdatedAtUtc = t.UpdatedAtUtc
+        });
     }
 }
 
@@ -37,11 +39,13 @@ public static class TagMappings
 
     public static TagDto ToDto(this Tag tag)
     {
-        return new TagDto(
-            tag.Id,
-            tag.Name,
-            tag.Description,
-            tag.CreatedAtUtc,
-            tag.UpdatedAtUtc);
+        return new TagDto
+        {
+            Id = tag.Id,
+            Name = tag.Name,
+            Description = tag.Description,
+            CreatedAtUtc = tag.CreatedAtUtc,
+            UpdatedAtUtc = tag.UpdatedAtUtc
+        };
     }
 }

@@ -13,7 +13,7 @@ namespace DevHabit.Api.Migrations.Application
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("20261212224005_Add_HabitTags")]
-    partial class Add_HabitTags
+    partial class AddHabitTags
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

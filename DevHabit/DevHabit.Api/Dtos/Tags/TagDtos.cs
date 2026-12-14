@@ -1,10 +1,15 @@
 namespace DevHabit.Api.Dtos.Tags;
 
-public sealed record TagDto(
-    string Id,
-    string Name,
-    string? Description,
-    DateTime CreatedAtUtc,
-    DateTime? UpdatedAtUtc);
+public sealed record TagDto
+{
+    public required string Id { get; init; }
+    public required string Name { get; init; }
+    public string? Description { get; init; }
+    public DateTime CreatedAtUtc { get; init; }
+    public DateTime? UpdatedAtUtc { get; init; }
+}
 
-public sealed record TagsCollectionDto(List<TagDto> Data);
+public sealed record TagsCollectionDto
+{
+    public required List<TagDto> Data { get; init; }
+}
