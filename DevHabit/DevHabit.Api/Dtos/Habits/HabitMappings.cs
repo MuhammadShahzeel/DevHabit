@@ -30,6 +30,33 @@ internal static class HabitDtoSelect
      h.LastCompletedAtUtc));
     }
 
+    public static IQueryable<HabitWithTagsDto> MapHabitWithTagsToDto(this IQueryable<Habit> habits)
+    {
+        return habits.Select(h => new HabitWithTagsDto(
+            h.Id,
+            h.Name,
+            h.Description,
+            h.Type,
+            new FrequencyDto(
+                h.Frequency.Type,
+                h.Frequency.TimesPerPeriod),
+            new TargetDto(
+                h.Target.Value,
+                h.Target.Unit),
+            h.Status,
+            h.IsArchived,
+            h.EndDate,
+            h.Milestone == null
+                ? null
+                : new MilestoneDto(
+                    h.Milestone.Target,
+                    h.Milestone.Current),
+            h.CreatedAtUtc,
+            h.UpdatedAtUtc,
+            h.LastCompletedAtUtc,
+            h.Tags.Select(t => t.Name).ToArray()));
+    }
+
 }
 
 

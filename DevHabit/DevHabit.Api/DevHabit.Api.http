@@ -16,3 +16,24 @@ Content-Type: application/json
   "endDate": null,
   "milestone": null
 }
+
+###
+GET {{DevHabit.Api_HostAddress}}/tags
+Accept: application/json
+
+###
+POST {{DevHabit.Api_HostAddress}}/tags
+Content-Type: application/json
+
+{
+  "name": "dotnet",
+  "description": "All things .NET"
+}
+
+###
+PUT {{DevHabit.Api_HostAddress}}/habits/{{habitId}}/tags
+Content-Type: application/json
+
+{
+  "tagIds": []
+}
